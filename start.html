@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>بداية البرنامج | نظام الاستصلاح الزراعي</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary: #006847;
+        --primary-dark: #005239;
+        --secondary: #2e8b57;
+        --water: #007b8a;
+        --surface: #f6f8f7;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+      }
+
+      body {
+        min-height: 100vh;
+        font-family: "Cairo", Tahoma, sans-serif;
+        background: var(--surface);
+        color: #1e293b;
+      }
+
+      .header {
+        background: #fff;
+        border-bottom: 1px solid #e2e8f0;
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+      }
+
+      .header-inner {
+        max-width: 80rem;
+        margin: 0 auto;
+        padding: 12px 16px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .mark {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        background: var(--primary);
+        color: #fff;
+        display: grid;
+        place-items: center;
+        box-shadow: 0 1px 2px rgba(0, 104, 71, 0.25);
+        flex: none;
+      }
+
+      .mark svg {
+        width: 28px;
+        height: 28px;
+      }
+
+      .brand-kicker {
+        margin: 0;
+        color: var(--water);
+        font-size: 12px;
+        font-weight: 500;
+      }
+
+      .brand-title {
+        margin: 0;
+        color: var(--primary);
+        font-size: 20px;
+        font-weight: 800;
+        line-height: 1.3;
+      }
+
+      .main {
+        min-height: calc(100vh - 73px);
+        display: grid;
+        place-items: center;
+        padding: 32px 16px;
+      }
+
+      .card {
+        width: min(100%, 28rem);
+        min-height: 28rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: #fff;
+        padding: 40px 32px;
+        border-radius: 16px;
+        background: linear-gradient(to bottom right, var(--primary), var(--primary) 45%, var(--secondary));
+        box-shadow: 0 12px 28px rgba(0, 82, 57, 0.18);
+      }
+
+      .shield {
+        width: 56px;
+        height: 56px;
+        margin-bottom: 24px;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.15);
+        display: grid;
+        place-items: center;
+      }
+
+      .shield svg {
+        width: 32px;
+        height: 32px;
+      }
+
+      h2 {
+        margin: 0;
+        font-size: 30px;
+        font-weight: 800;
+        line-height: 1.55;
+      }
+
+      h2 span {
+        display: block;
+      }
+
+      .choices {
+        width: min(100%, 16rem);
+        margin: 28px 0 0;
+        padding: 0;
+        border: 0;
+        display: grid;
+        gap: 14px;
+        text-align: right;
+      }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      .choice {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: #ecfdf5;
+        font-size: 16px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .choice input {
+        appearance: none;
+        width: 18px;
+        height: 18px;
+        margin: 0;
+        border: 2px solid #fff;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        flex: none;
+        background: transparent;
+      }
+
+      .choice input:checked::after {
+        content: "";
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #fff;
+      }
+
+      .choice input:focus-visible {
+        outline: 2px solid #fff;
+        outline-offset: 2px;
+      }
+
+      .start-btn {
+        margin-top: 28px;
+        width: min(100%, 16rem);
+        border: 0;
+        border-radius: 10px;
+        background: #fff;
+        color: var(--primary);
+        font-family: inherit;
+        font-size: 16px;
+        font-weight: 800;
+        padding: 12px 20px;
+        cursor: pointer;
+      }
+
+      .start-btn:hover {
+        background: #e8f5ef;
+      }
+
+      .hint {
+        min-height: 1.25rem;
+        margin: 12px 0 0;
+        color: #fef3c7;
+        font-size: 13px;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="header">
+      <div class="header-inner">
+        <div class="mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M7 20h10" />
+            <path d="M10 20c5.5-2.5.8-6.4 3-10" />
+            <path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z" />
+            <path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z" />
+          </svg>
+        </div>
+        <div>
+          <p class="brand-kicker">وزارة البيئة والمياه والزراعة</p>
+          <h1 class="brand-title">نظام الاستصلاح الزراعي</h1>
+        </div>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="card">
+        <div class="shield" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+            <path d="m9 12 2 2 4-4" />
+          </svg>
+        </div>
+        <h2>
+          <span>مرحباً بك في</span>
+          <span>نظام الاستصلاح الزراعي</span>
+        </h2>
+
+        <form id="start-form">
+          <fieldset class="choices">
+            <legend class="sr-only">اختر طريقة العمل</legend>
+            <label class="choice">
+              <input type="radio" name="role" value="beneficiary" checked />
+              <span>العمل كمستفيد</span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="role" value="staff" />
+              <span>العمل كمسئول</span>
+            </label>
+          </fieldset>
+          <p class="hint" id="hint" hidden>يرجى اختيار طريقة العمل</p>
+          <button class="start-btn" type="submit">إبدأ</button>
+        </form>
+      </section>
+    </main>
+
+    <script>
+      const form = document.getElementById("start-form");
+      const hint = document.getElementById("hint");
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const selected = form.querySelector('input[name="role"]:checked');
+        if (!selected) {
+          hint.hidden = false;
+          return;
+        }
+        window.location.href =
+          selected.value === "staff" ? "admin.html" : "index.html";
+      });
+    </script>
+  </body>
+</html>
